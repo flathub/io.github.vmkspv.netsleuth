@@ -3,6 +3,9 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "51",
     "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : [
+        "org.freedesktop.Sdk.Extension.rust-stable"
+    ],
     "command" : "netsleuth",
     "finish-args" : [
         "--share=ipc",
@@ -15,13 +18,21 @@
             "name" : "netsleuth",
             "builddir" : true,
             "buildsystem" : "meson",
+            "build-options" : {
+                "append-path" : "/usr/lib/sdk/rust-stable/bin",
+                "env" : {
+                    "CARGO_HOME" : "/run/build/netsleuth/cargo",
+                    "CARGO_NET_OFFLINE" : "true"
+                }
+            },
             "sources" : [
                 {
                     "type" : "git",
                     "url" : "https://github.com/vmkspv/netsleuth.git",
-                    "tag" : "v1.1.5",
-                    "commit" : "8809118ae3f67b81edea345a3496fccf5b8e2974"
-                }
+                    "tag" : "v1.2.0",
+                    "commit" : "18990c01f6276d04d839fa216249d0273fac9f2c"
+                },
+                "cargo-sources.json"
             ]
         }
     ]
